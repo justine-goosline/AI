@@ -4,7 +4,7 @@ import { generateObject } from "ai";
 import z from "zod";
 import type { Env } from "./types/env.ts";
 import type { Variables } from "./types/hono.ts";
-import { createOpenAI } from "@ai-sdk/openai";
+import { createWorkersAI } from "workers-ai-provider";
 import { authApiKey } from "../../../libs/middleware/src/auth-api-key";
 
 const app = new Hono<{ Bindings: Env; Variables: Variables }>();
@@ -13,12 +13,9 @@ app.use("*", authApiKey);
 
 app.post("/", async (c) => {
 	const { prompt } = (await c.req.json()) as { prompt: string };
-	const openai = createOpenAI({
-		apiKey: c.env.OPENAI_API_KEY,
-	});
-
+	const workersai = createWorkersAI({ binding: c.env.AI });
 	const { object } = await generateObject({
-		model: openai("gpt-4o-mini"),
+		model: workersai("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
 		schema: z.object({
 			recipe: z.object({
 				name: z.string(),

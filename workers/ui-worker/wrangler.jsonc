@@ -1,16 +1,17 @@
 {
 	"$schema": "../../node_modules/wrangler/config-schema.json",
-	"name": "re",
-	"main": "api/index.ts",
+	"name": "ui-worker",
+	"main": "src/server/index.ts",
 	"compatibility_date": "2025-02-24",
 	"assets": {
 		"not_found_handling": "single-page-application",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		"directory": "./dist/client"
 	},
 	"observability": {
 		"enabled": true
 	},
-  "vars": {
+	"vars": {
 		"ENVIRONMENT": "production"
 	},
 	"env": {
