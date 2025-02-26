@@ -1,7 +1,5 @@
 {
 	"name": "ui-worker",
-	"private": true,
-	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
 		"dev": "CLOUDFLARE_ENV=development vite",
@@ -13,6 +11,6 @@
 		"test": "vitest --watch=false",
 		"test:ci": "vitest --watch=false",
 		"type-check": "tsc --noEmit",
-		"types": "wrangler types api/types/env.d.ts && npx tsx ../../scripts/export-env-interface.ts api/types/env.d.ts"
+		"types": "wrangler types src/server/types/env.d.ts && npx tsx ../../scripts/export-env-interface.ts src/server/types/env.d.ts"
 	}
 }
